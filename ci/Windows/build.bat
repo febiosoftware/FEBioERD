@@ -9,11 +9,12 @@ cd %SCRIPTDIR%\..\..\
 
 if not defined FEBIO_SDK set "FEBIO_SDK=%STARTDIR%\febio4-sdk"
 
-cmake -L . -B cmbuild ^
-  -DCMAKE_PREFIX_PATH=%FEBIO_SDK%
+cmake -L . -B cmbuild -DCMAKE_PREFIX_PATH=%FEBIO_SDK%
+if errorlevel 1 exit /b %errorlevel%
 
 cd cmbuild
 msbuild /P:Configuration=Release /P:WarningLevel=0 /m:%PROC% ALL_BUILD.vcxproj
+set "BUILD_EXIT_CODE=%errorlevel%"
 cd %STARTDIR%
 
-exit /b %errorlevel%
+exit /b %BUILD_EXIT_CODE%
