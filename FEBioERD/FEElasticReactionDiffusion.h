@@ -47,9 +47,6 @@ public:
 
 	//! initialization
 	bool Init() override;
-    
-    //! specialized material points
-    void UpdateSpecializedMaterialPoints(FEMaterialPoint& mp, const FETimeInfo& tp) override;
 
 	//! Serialization
 	void Serialize(DumpStream& ar) override;

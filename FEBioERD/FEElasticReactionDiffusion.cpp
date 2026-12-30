@@ -103,17 +103,6 @@ bool FEElasticReactionDiffusion::Init()
 }
 
 //-----------------------------------------------------------------------------
-// update specialized material points
-void FEElasticReactionDiffusion::UpdateSpecializedMaterialPoints(FEMaterialPoint& mp, const FETimeInfo& tp)
-{
-    m_pSolid->UpdateSpecializedMaterialPoints(mp, tp);
-    for (int i=0; i<Solutes(); ++i)
-        m_pSolute[i]->UpdateSpecializedMaterialPoints(mp, tp);
-    for (int i=0; i<Reactions(); ++i)
-        m_pReact[i]->UpdateSpecializedMaterialPoints(mp, tp);
-}
-
-//-----------------------------------------------------------------------------
 void FEElasticReactionDiffusion::Serialize(DumpStream& ar)
 {
 	FEMaterial::Serialize(ar);

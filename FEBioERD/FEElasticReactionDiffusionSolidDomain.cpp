@@ -804,7 +804,7 @@ void FEElasticReactionDiffusionSolidDomain::UpdateElementStress(int i_e, double 
         }
 
         // update specialized material points
-        m_pMat->UpdateSpecializedMaterialPoints(mp, GetFEModel()->GetTime());
+        m_pMat->UpdateMaterialPointData(mp);
         
         // update the stress
         pt.m_s = pmb->Stress(mp);

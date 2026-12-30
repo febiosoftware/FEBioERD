@@ -97,7 +97,7 @@ public:
     FEMaterialPointData* CreateMaterialPointData() override;
 
     // update material point at each iteration
-    void UpdateSpecializedMaterialPoints(FEMaterialPoint& mp, const FETimeInfo& tp) override;
+    void UpdateMaterialPointData(FEMaterialPoint& mp) override;
 
 private:
     FEElasticMaterial*  m_pBase;        //!< pointer to elastic solid material
